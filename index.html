@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teleprocesos — Introducción | UTS 2026.1</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#040a14;--bg2:#070f1e;--glow:#00a8ff;--cyan:#00d4ff;--bdr:rgba(0,168,255,0.18);--bdg:rgba(0,168,255,0.45);--tp:#fff;--ts:rgba(255,255,255,0.65);--tm:rgba(255,255,255,0.35)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tp);font-family:'Barlow',sans-serif;overflow-x:hidden}
+.tnav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 3rem;background:rgba(4,10,20,0.92);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--bdr)}
+.logo{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.3em;color:#fff;text-decoration:none;text-transform:uppercase}
+.logo span{color:var(--glow)}
+.nlinks{display:flex;gap:2rem}
+.nlinks a{font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--tm);text-decoration:none;transition:color .3s}
+.nlinks a:hover{color:var(--glow)}
+.ncta{font-size:.65rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff;text-decoration:none;border:0.5px solid rgba(255,255,255,.3);padding:.5rem 1.2rem;transition:border-color .3s,color .3s}
+.ncta:hover{border-color:var(--glow);color:var(--glow)}
+.snav{position:fixed;left:2rem;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:1rem}
+.snav a{font-size:.6rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);text-decoration:none;transition:color .3s;display:flex;align-items:center;gap:.5rem}
+.snav a::before{content:'';display:block;width:0;height:1px;background:var(--glow);transition:width .3s}
+.snav a.active{color:#fff}
+.snav a.active::before{width:14px}
+.snav a:hover{color:var(--ts)}
+section{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:5rem 2rem}
+.sec-col{flex-direction:column;padding:7rem 2rem 5rem}
+.bg2{background:var(--bg2)}
+.orb{position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;z-index:0}
+canvas.bgc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lbl{font-size:.62rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:var(--glow);margin-bottom:1.3rem;display:block;text-align:center}
+.htitle{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;letter-spacing:.04em;margin-bottom:1.2rem;text-align:center}
+.stitle{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,4vw,3rem);line-height:1.1;letter-spacing:.04em;margin-bottom:1.2rem;text-align:center}
+.lead{font-size:.92rem;line-height:1.75;color:var(--ts);max-width:580px;margin:0 auto 2rem;text-align:center}
+.btn{display:inline-flex;align-items:center;gap:.4rem;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-decoration:none;border:0.5px solid rgba(255,255,255,.3);padding:.7rem 1.6rem;transition:border-color .3s,background .3s}
+.btn:hover{border-color:var(--glow);background:rgba(0,168,255,.08)}
+.sc-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tm);display:flex;flex-direction:column;align-items:center;gap:.4rem;z-index:2}
+.sc-line{width:1px;height:38px;background:linear-gradient(to bottom,var(--glow),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:2.5rem;width:100%;max-width:900px;border:1px solid var(--bdr);position:relative;z-index:2}
+.card{background:rgba(7,15,30,.95);padding:1.6rem 1.3rem;border:0.5px solid var(--bdr);transition:background .3s}
+.card:hover{background:rgba(0,168,255,.05)}
+.cnum{font-size:1.9rem;font-weight:700;color:var(--bdg);font-family:'Barlow Condensed',sans-serif;margin-bottom:.65rem;display:block}
+.card h3{font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.12em;margin-bottom:.5rem;color:#fff}
+.card p{font-size:.8rem;line-height:1.65;color:var(--ts)}
+.mlist{display:flex;flex-direction:column;width:100%;max-width:700px;position:relative;z-index:2}
+.mitem{display:flex;align-items:flex-start;gap:1.2rem;padding:1.3rem 0;border-bottom:0.5px solid var(--bdr)}
+.mitem:first-child{border-top:0.5px solid var(--bdr)}
+.mtag{font-size:.58rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--glow);background:rgba(0,168,255,.08);border:0.5px solid var(--bdg);padding:.28rem .65rem;white-space:nowrap;flex-shrink:0;margin-top:.18rem}
+.mitem h3{font-size:.95rem;font-weight:600;margin-bottom:.35rem;color:#fff}
+.mitem p{font-size:.8rem;color:var(--ts);line-height:1.6}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;margin-top:2rem;max-width:800px;width:100%;position:relative;z-index:2}
+.pcrd{border:0.5px solid var(--bdr);padding:1.3rem;background:rgba(4,10,20,.85);transition:border-color .3s}
+.pcrd:hover{border-color:var(--bdg)}
+.pname{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem}
+.pfull{font-size:.63rem;color:var(--tm);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.65rem}
+.pcrd p{font-size:.8rem;color:var(--ts);line-height:1.6}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2rem;max-width:900px;width:100%;position:relative;z-index:2}
+.acrd{border:0.5px solid var(--bdr);padding:1.3rem;background:rgba(7,15,30,.95);transition:border-color .3s,transform .3s}
+.acrd:hover{border-color:var(--bdg);transform:translateY(-3px)}
+.aico{width:34px;height:34px;border:0.5px solid var(--bdg);display:flex;align-items:center;justify-content:center;color:var(--glow);font-size:.6rem;font-weight:700;margin-bottom:.85rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.acrd h3{font-size:.8rem;font-weight:600;margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.1em;color:#fff}
+.acrd p{font-size:.76rem;color:var(--ts);line-height:1.6}
+footer{background:var(--bg);border-top:0.5px solid var(--bdr);padding:2.5rem 3rem;display:flex;align-items:center;justify-content:space-between}
+.fl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;letter-spacing:.25em;text-transform:uppercase;color:var(--tm)}
+.fm{font-size:.68rem;color:var(--tm);letter-spacing:.08em}
+@media(max-width:900px){.cgrid{grid-template-columns:repeat(2,1fr)}.agrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tnav{padding:.9rem 1.2rem}.nlinks{display:none}.snav{display:none}.cgrid,.agrid{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr}footer{flex-direction:column;gap:1rem;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav class="tnav">
+  <a class="logo" href="#hero">TELE<span>PROCESOS</span></a>
+  <div class="nlinks">
+    <a href="#def">Definición</a>
+    <a href="#comp">Componentes</a>
+    <a href="#mod">Modelos</a>
+    <a href="#proto">Protocolos</a>
+    <a href="#apps">Aplicaciones</a>
+  </div>
+  <a class="ncta" href="#def">Explorar →</a>
+</nav>
+
+<nav class="snav">
+  <a href="#hero" class="active">Inicio</a>
+  <a href="#def">Definición</a>
+  <a href="#comp">Componentes</a>
+  <a href="#mod">Modelos</a>
+  <a href="#proto">Protocolos</a>
+  <a href="#apps">Aplicaciones</a>
+</nav>
+
+<section id="hero" style="background:var(--bg)">
+  <div class="orb" style="width:600px;height:600px;background:rgba(0,100,255,0.13);top:5%;left:28%"></div>
+  <div class="orb" style="width:280px;height:280px;background:rgba(0,210,255,0.08);top:35%;right:10%"></div>
+  <canvas class="bgc" id="hc"></canvas>
+  <div style="position:relative;z-index:2;text-align:center">
+    <span class="lbl">Clase I — UTS 2026.1</span>
+    <div class="htitle">Introducción al<br>Teleprocesamiento</div>
+    <p class="lead">El procesamiento de datos a distancia que conecta terminales, redes y sistemas a escala global. Desde los primeros módems hasta las arquitecturas distribuidas modernas.</p>
+    <a class="btn" href="#def">Comenzar →</a>
+  </div>
+  <div class="sc-hint"><div class="sc-line"></div>Desplazar para explorar</div>
+</section>
+
+<section id="def" class="bg2">
+  <div class="orb" style="width:480px;height:480px;background:rgba(0,80,200,0.1);bottom:-15%;right:-5%"></div>
+  <canvas class="bgc" id="dc"></canvas>
+  <div style="position:relative;z-index:2;text-align:center;max-width:680px">
+    <span class="lbl">Concepto Base</span>
+    <div class="stitle">¿Qué es el Teleprocesamiento?</div>
+    <p class="lead">El <strong style="color:var(--glow);font-weight:500">Teleprocesamiento</strong> es la transmisión y procesamiento de datos entre terminales remotas y un sistema computacional central, utilizando redes de telecomunicación como medio de transporte.</p>
+    <p class="lead" style="margin-top:-.8rem">Integra tres disciplinas fundamentales: la <span style="color:#fff">informática</span>, las <span style="color:#fff">telecomunicaciones</span> y el <span style="color:#fff">procesamiento distribuido</span>. Es el pilar que hace posible internet, la banca en línea, el comercio electrónico y los servicios en la nube.</p>
+    <a class="btn" href="#comp">Ver componentes →</a>
+  </div>
+</section>
+
+<section id="comp" class="sec-col" style="background:var(--bg)">
+  <div class="orb" style="width:400px;height:400px;background:rgba(0,150,255,0.09);top:15%;left:3%"></div>
+  <div style="position:relative;z-index:2;text-align:center;max-width:900px">
+    <span class="lbl">Arquitectura del Sistema</span>
+    <div class="stitle">Componentes Esenciales</div>
+    <p class="lead">Todo sistema de teleprocesos se estructura sobre elementos interdependientes que garantizan la comunicación confiable entre nodos distantes.</p>
+  </div>
+  <div class="cgrid">
+    <div class="card"><span class="cnum">01</span><h3>Terminal Remota</h3><p>Dispositivo de E/S ubicado geográficamente alejado del servidor central. Captura y presenta datos al usuario final sin necesidad de cómputo local.</p></div>
+    <div class="card"><span class="cnum">02</span><h3>Línea de Transmisión</h3><p>Canal físico o inalámbrico que transporta señales: par trenzado, coaxial, fibra óptica o radiofrecuencia según el ancho de banda requerido.</p></div>
+    <div class="card"><span class="cnum">03</span><h3>Módem / DCE</h3><p>Equipo que convierte señales digitales en analógicas y viceversa para la transmisión remota a través de la red de telecomunicaciones.</p></div>
+    <div class="card"><span class="cnum">04</span><h3>Controlador de Comunicaciones</h3><p>Procesador dedicado que gestiona el flujo de datos entre la red de terminales y el host central, aliviando la carga de la CPU principal.</p></div>
+    <div class="card"><span class="cnum">05</span><h3>Host / Servidor Central</h3><p>Sistema de cómputo principal que recibe, procesa y responde las solicitudes de los terminales remotos, ejecutando la lógica de negocio.</p></div>
+    <div class="card"><span class="cnum">06</span><h3>Software de Telecom</h3><p>Capa lógica que implementa protocolos, manejo de errores, control de flujo y seguridad en cada transmisión de datos a través de la red.</p></div>
+  </div>
+</section>
+
+<section id="mod" class="sec-col bg2">
+  <div class="orb" style="width:420px;height:420px;background:rgba(0,100,200,0.1);top:10%;right:0"></div>
+  <canvas class="bgc" id="mc"></canvas>
+  <div style="position:relative;z-index:2;text-align:center;max-width:900px">
+    <span class="lbl">Topologías y Arquitecturas</span>
+    <div class="stitle">Modelos de Transmisión</div>
+    <p class="lead">Los datos pueden fluir de distintas formas según la arquitectura adoptada, cada una con características específicas de latencia, costo y confiabilidad.</p>
+  </div>
+  <div class="mlist">
+    <div class="mitem"><span class="mtag">Punto a Punto</span><div><h3>Enlace Dedicado</h3><p>Conexión exclusiva entre dos nodos. Máxima privacidad y ancho de banda garantizado, con mayor costo por el uso exclusivo del canal de comunicación.</p></div></div>
+    <div class="mitem"><span class="mtag">Multipunto</span><div><h3>Topología Compartida</h3><p>Múltiples terminales comparten una misma línea hacia el host. Requiere protocolos de acceso al medio como CSMA/CD o técnicas de polling.</p></div></div>
+    <div class="mitem"><span class="mtag">Cliente-Servidor</span><div><h3>Arquitectura Distribuida</h3><p>El procesamiento se divide entre cliente (interfaz local) y servidor (datos y lógica de negocio). Base de la web moderna y servicios en la nube.</p></div></div>
+    <div class="mitem"><span class="mtag">Peer-to-Peer</span><div><h3>Red entre Iguales</h3><p>Cada nodo actúa como cliente y servidor simultáneamente. Descentralizado y tolerante a fallos; base de blockchain y sistemas distribuidos.</p></div></div>
+    <div class="mitem"><span class="mtag">Conmutación</span><div><h3>Redes Conmutadas</h3><p>Transmisión a través de nodos intermedios: <em style="color:#fff">conmutación de circuitos</em> (voz tradicional) o <em style="color:#fff">conmutación de paquetes</em> (internet IP).</p></div></div>
+  </div>
+</section>
+
+<section id="proto" class="sec-col" style="background:var(--bg)">
+  <div class="orb" style="width:480px;height:480px;background:rgba(0,60,180,0.1);bottom:-15%;left:8%"></div>
+  <div style="position:relative;z-index:2;text-align:center;max-width:900px">
+    <span class="lbl">Estándares de Comunicación</span>
+    <div class="stitle">Protocolos Fundamentales</div>
+    <p class="lead">Los protocolos son el lenguaje común que permite a dispositivos heterogéneos comunicarse con precisión, eficiencia y seguridad a través de redes de teleprocesos.</p>
+  </div>
+  <div class="pgrid">
+    <div class="pcrd"><div class="pname">TCP/IP</div><div class="pfull">Transmission Control Protocol / Internet Protocol</div><p>Suite base de internet. TCP garantiza la entrega ordenada y sin errores de segmentos; IP gestiona el enrutamiento de paquetes entre redes heterogéneas.</p></div>
+    <div class="pcrd"><div class="pname">OSI</div><div class="pfull">Open Systems Interconnection — 7 Capas</div><p>Modelo de referencia que divide la comunicación en 7 capas: Física, Enlace, Red, Transporte, Sesión, Presentación y Aplicación.</p></div>
+    <div class="pcrd"><div class="pname">HDLC</div><div class="pfull">High-Level Data Link Control</div><p>Protocolo orientado a bits para la capa de enlace. Gestiona enmarcado de datos, detección de errores mediante CRC y control de flujo.</p></div>
+    <div class="pcrd"><div class="pname">HTTP/S</div><div class="pfull">HyperText Transfer Protocol (Secure)</div><p>Protocolo de aplicación para transferencia de hipertexto con cifrado TLS/SSL. Base de todo el comercio electrónico moderno.</p></div>
+    <div class="pcrd"><div class="pname">FTP</div><div class="pfull">File Transfer Protocol</div><p>Estándar para transferencia de archivos entre hosts remotos. Opera sobre TCP con canales separados para control (puerto 21) y datos (puerto 20).</p></div>
+    <div class="pcrd"><div class="pname">DNS</div><div class="pfull">Domain Name System</div><p>Sistema distribuido que traduce nombres de dominio a direcciones IP. El directorio global que hace posible navegar por nombres legibles.</p></div>
+  </div>
+</section>
+
+<section id="apps" class="sec-col bg2">
+  <div class="orb" style="width:550px;height:550px;background:rgba(0,120,255,0.08);top:0;right:-10%"></div>
+  <div style="position:relative;z-index:2;text-align:center;max-width:900px">
+    <span class="lbl">Casos de Uso Reales</span>
+    <div class="stitle">Aplicaciones del Teleprocesamiento</div>
+    <p class="lead">El teleprocesamiento forma la columna vertebral de prácticamente todos los sistemas digitales contemporáneos, desde transacciones financieras hasta telemetría industrial.</p>
+  </div>
+  <div class="agrid">
+    <div class="acrd"><div class="aico">BNK</div><h3>Banca en Línea</h3><p>Transacciones en tiempo real entre terminales POS, cajeros ATM y servidores bancarios centrales a través de redes seguras dedicadas.</p></div>
+    <div class="acrd"><div class="aico">EDU</div><h3>Educación Virtual</h3><p>Plataformas LMS que transmiten contenido multimedia, sincronizan sesiones y evalúan estudiantes distribuidos geográficamente.</p></div>
+    <div class="acrd"><div class="aico">ERP</div><h3>Sistemas Empresariales</h3><p>ERP y CRM que centralizan procesos de múltiples sucursales en una base de datos accesible remotamente de forma segura.</p></div>
+    <div class="acrd"><div class="aico">IOT</div><h3>Internet de las Cosas</h3><p>Sensores remotos que transmiten telemetría a plataformas cloud para monitoreo, automatización y control industrial.</p></div>
+    <div class="acrd"><div class="aico">GOV</div><h3>E-Gobierno</h3><p>Sistemas de interoperabilidad entre entidades públicas: registros civiles, tributación electrónica y trámites ciudadanos en línea.</p></div>
+    <div class="acrd"><div class="aico">CLO</div><h3>Computación en la Nube</h3><p>IaaS, PaaS y SaaS como evolución natural del teleprocesamiento: recursos de cómputo accesibles vía internet global.</p></div>
+  </div>
+  <div style="margin-top:3.5rem;text-align:center;position:relative;z-index:2;max-width:500px">
+    <div style="width:1px;height:50px;background:linear-gradient(to bottom,var(--glow),transparent);margin:0 auto 1.5rem"></div>
+    <p style="font-size:.82rem;color:var(--tm);line-height:1.75">El teleprocesamiento no es una tecnología aislada — es el tejido invisible que conecta el mundo digital. Comprenderlo es comprender cómo fluye la información en el siglo XXI.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">Gabriel Valenzuela - C.I: 33705463</div>
+  <div class="fm">Introducción · Clase I · 2026</div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('hc');if(!c)return;
+  var ctx=c.getContext('2d'),W,H,P=[];
+  function rsz(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  function ini(){P=[];for(var i=0;i<75;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38,r:Math.random()*1.5+.3,a:Math.random()*.55+.2})}
+  function drw(){
+    ctx.clearRect(0,0,W,H);
+    P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(0,168,255,'+p.a+')';ctx.fill()});
+    for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var dx=P[i].x-P[j].x,dy=P[i].y-P[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<115){ctx.beginPath();ctx.moveTo(P[i].x,P[i].y);ctx.lineTo(P[j].x,P[j].y);ctx.strokeStyle='rgba(0,168,255,'+(0.13*(1-d/115))+')';ctx.lineWidth=.5;ctx.stroke()}}
+    requestAnimationFrame(drw);
+  }
+  rsz();ini();drw();window.addEventListener('resize',function(){rsz();ini()});
+})();
+(function(){
+  var c=document.getElementById('dc');if(!c)return;
+  var ctx=c.getContext('2d'),W,H,t=0;
+  function rsz(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  function drw(){ctx.clearRect(0,0,W,H);ctx.beginPath();var f=.011,ph=t*.28,yb=H*.55;for(var x=0;x<=W;x+=2){var y=yb+Math.sin(x*f+ph)*55+Math.cos(x*f*.65+ph*.8)*28;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle='rgba(0,168,255,0.13)';ctx.lineWidth=1.5;ctx.stroke();t++;requestAnimationFrame(drw);}
+  rsz();drw();window.addEventListener('resize',rsz);
+})();
+(function(){
+  var c=document.getElementById('mc');if(!c)return;
+  var ctx=c.getContext('2d'),W,H,t=0;
+  function rsz(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  function drw(){ctx.clearRect(0,0,W,H);for(var w=0;w<3;w++){ctx.beginPath();var a=32+w*20,f=.008-w*.002,ph=t*.42+w*1.2,yb=H*.6+w*42;for(var x=0;x<=W;x+=2){var y=yb+Math.sin(x*f+ph)*a+Math.sin(x*f*2+ph*1.5)*a*.38;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle='rgba(0,168,255,'+(0.18-w*.05)+')';ctx.lineWidth=1.4-w*.3;ctx.stroke()}t++;requestAnimationFrame(drw);}
+  rsz();drw();window.addEventListener('resize',rsz);
+})();
+(function(){
+  var secs=document.querySelectorAll('section');
+  var links=document.querySelectorAll('.snav a');
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('active')});var a=document.querySelector('.snav a[href="#'+e.target.id+'"]');if(a)a.classList.add('active')}})},{threshold:.45});
+  secs.forEach(function(s){obs.observe(s)});
+})();
+</script>
+</body>
+</html>
